@@ -1,9 +1,10 @@
-# Day 43 – Attach IAM Policy to IAM User
+# Day 19 – Attach IAM Policy to IAM User
 
 ## Task Overview
-The task was to attach an existing IAM managed policy named `iampolicy_mark` to an existing IAM user named `iamuser_mark`.
 
-## AWS Details
+The objective was to attach an existing IAM managed policy named `iampolicy_mark` to an existing IAM user named `iamuser_mark`.
+
+## AWS Configuration
 
 | Configuration | Value |
 |---|---|
@@ -13,7 +14,7 @@ The task was to attach an existing IAM managed policy named `iampolicy_mark` to 
 | IAM Policy | iampolicy_mark |
 | Status | Successfully attached |
 
-## AWS CLI Commands
+## AWS CLI Implementation
 
 ### 1. Set AWS Region
 
@@ -27,7 +28,7 @@ export AWS_DEFAULT_REGION=us-east-1
 aws sts get-caller-identity
 ```
 
-### 3. Find the IAM Policy ARN
+### 3. Find the Policy ARN
 
 ```bash
 aws iam list-policies --scope Local \
@@ -53,22 +54,23 @@ aws iam list-attached-user-policies \
 
 ## Verification
 
-The output confirmed that `iampolicy_mark` was successfully attached to `iamuser_mark`.
+Successfully verified that `iampolicy_mark` was attached to `iamuser_mark`.
 
 ## Screenshots
 
-### Task
-![Day 43 Task](Picture/Screenshots/01-iam-policy-task.png)
+### Task Screenshot
+![Task](Picture/Screenshots/01-iam-policy-task.png)
 
-### Solution
-![Day 43 Solution](Picture/Screenshots/02-iam-policy-attached.png)
+### Solution Screenshot
+![Solution](Picture/Screenshots/02-iam-policy-attached.png)
 
 ## Key Learnings
 
 - Learned how to attach an IAM managed policy to an IAM user.
-- Understood the purpose of `attach-user-policy`.
-- Learned how to verify attached policies using `list-attached-user-policies`.
-- Practiced IAM management using AWS CLI.
+- Practiced the `attach-user-policy` AWS CLI command.
+- Learned to verify attached policies using `list-attached-user-policies`.
+- Understood how IAM policies manage AWS permissions.
 
 **Status: Completed Successfully**
+
 
